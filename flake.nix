@@ -85,6 +85,14 @@
             // pkgs.lib.optionalAttrs (GOARCH != "") {inherit GOARCH;}
             // pkgs.lib.optionalAttrs (CC != "") {inherit CC;};
 
+            # Remove vendor directory before building to avoid Go 1.24 inconsistencies
+            preBuild = ''
+              if [ -d vendor ]; then
+                echo "Removing vendor directory to avoid vendoring inconsistencies"
+                rm -rf vendor
+              fi
+            '';
+
             # Build flags - force Go to use mod mode, not vendor
             buildFlags = ["-mod=mod"];
 
