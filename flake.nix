@@ -60,16 +60,10 @@
             inherit pname;
             version = "0.1.0-dev";
 
-            # Filter out vendor directory to avoid Go 1.24 vendoring inconsistencies
-            src = pkgs.lib.cleanSourceWith {
-              src = ./.;
-              filter = path: type:
-                let baseName = baseNameOf path;
-                in baseName != "vendor";
-            };
+            src = ./.;
 
-            # Don't use vendoring - Nix will fetch dependencies directly
-            vendorHash = null;
+            # Use Go module proxy instead of vendoring
+            proxyVendor = true;
 
             # Ensure we use go 1.24
             nativeBuildInputs = commonBuildInputs ++ buildInputs;
