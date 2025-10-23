@@ -62,8 +62,9 @@
 
             src = ./.;
 
-            # Use Go module proxy instead of vendoring
+            # Use Go module proxy instead of vendoring to avoid vendor directory issues
             proxyVendor = true;
+            vendorHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
 
             # Ensure we use go 1.24
             nativeBuildInputs = commonBuildInputs ++ buildInputs;
