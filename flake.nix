@@ -81,6 +81,10 @@
                 (builtins.filter (dep: dep ? dev || dep ? out) buildInputs)
               );
             }
+            // pkgs.lib.optionalAttrs (GOOS == "windows") {
+              # Windows-specific: Link required system libraries for SDL2
+              CGO_LDFLAGS = "-lwinmm -lole32 -loleaut32 -limm32 -lversion -lsetupapi";
+            }
             // pkgs.lib.optionalAttrs (GOOS != "") {inherit GOOS;}
             // pkgs.lib.optionalAttrs (GOARCH != "") {inherit GOARCH;}
             // pkgs.lib.optionalAttrs (CC != "") {inherit CC;};
