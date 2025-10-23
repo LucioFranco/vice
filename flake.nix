@@ -85,7 +85,9 @@
             // pkgs.lib.optionalAttrs (GOARCH != "") {inherit GOARCH;}
             // pkgs.lib.optionalAttrs (CC != "") {inherit CC;};
 
-            # Build flags
+            # Build flags - force Go to use mod mode, not vendor
+            buildFlags = ["-mod=mod"];
+
             ldflags =
               [
                 "-s"
