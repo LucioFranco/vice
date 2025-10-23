@@ -73,8 +73,13 @@
             env = {
               # CGO is required for SDL2 and OpenGL bindings
               CGO_ENABLED = CGO_ENABLED;
-              # Required for cimgui-go and other C dependencies
-              NIX_CFLAGS_COMPILE = "-I${pkgs.lib.getDev pkgs.SDL2}/include/SDL2";
+            }
+            // pkgs.lib.optionalAttrs (buildInputs != []) {
+              # Use SDL2 from buildInputs (could be native or cross-compiled)
+              NIX_CFLAGS_COMPILE = pkgs.lib.concatStringsSep " " (
+                map (dep: "-I${pkgs.lib.getDev dep}/include")
+                (builtins.filter (dep: dep ? dev || dep ? out) buildInputs)
+              );
             }
             // pkgs.lib.optionalAttrs (GOOS != "") {inherit GOOS;}
             // pkgs.lib.optionalAttrs (GOARCH != "") {inherit GOARCH;}
